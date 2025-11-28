@@ -1,0 +1,258 @@
+/* body{
+    background: url('img/bg.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.glass {
+    position: fixed;        /* সবসময় ব্যাকগ্রাউন্ডে থাকবে 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -1;           /* নিচে রাখবে যাতে কনটেন্ট সামনে থাকে 
+}
+
+.container{
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding-top:40px ;
+}
+.title{
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+.slider{
+    position: relative;
+    overflow: hidden;
+    width: 100%;   
+}
+.slider-inner{
+ display: flex;
+    gap: 25px;
+    transition: transform 0.6s ease;
+}
+.card{
+    min-width: 260px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.4s;
+}
+.card:hover{
+ transform: scale(1.05);   
+}
+.card-img{
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+}
+.arrow{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 14px 18px;
+    border: none;
+    nackground:#fff;
+    border-radius:50%;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-size: 18px;
+}
+.left{
+     left:-10px ;
+}
+.right{
+    right: -10px;
+} */
+ 
+
+/* -------------------------
+   Base / Background image
+   ------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+
+body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: url("img/bg.jpg") no-repeat center center fixed;
+    background-size: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* -------------------------
+   Gradient glass layer
+   - animated gradient overlay + blur (glass)
+   - placed behind content with z-index: 0
+   ------------------------- */
+.glass {
+    position: fixed;
+    inset: 0;
+    z-index: 0; /* behind content (content will use z-index:1) */
+    pointer-events: none; /* allow clicks through */
+
+    /* base translucent white to help contrast */
+    background: linear-gradient(135deg,
+        rgba(255,255,255,0.06) 0%,
+        rgba(255,255,255,0.04) 50%,
+        rgba(255,255,255,0.06) 100%);
+
+    /* animated gradient layer using pseudo element */
+}
+
+.glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    /* animated colorful gradient */
+    background: linear-gradient(120deg,
+        rgba(255, 100, 120, 0.18),
+        rgba(120, 100, 255, 0.18),
+        rgba(60, 200, 180, 0.18),
+        rgba(255, 200, 80, 0.12)
+    );
+    background-size: 300% 300%;
+    filter: saturate(120%);
+
+    /* blur the gradient a bit so it looks soft behind the glass */
+    transform: translateZ(0);
+    mix-blend-mode: overlay;
+    animation: gradientShift 8s ease-in-out infinite;
+}
+
+/* actual glass blur/frosted effect */
+.glass,
+.glass::before {
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+
+/* gradient animation */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* -------------------------
+   Page content (above glass)
+   ------------------------- */
+.container {
+    position: relative;
+    z-index: 1; /* above glass */
+    max-width: 980px;
+    margin: 48px auto;
+    padding: 10px;
+}
+
+.title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.45);
+}
+
+/* -------------------------
+   Slider
+   ------------------------- */
+.slider {
+    position: relative;
+    overflow: hidden;
+    padding: 10px 40px; /* space for arrows */
+}
+
+.slider-inner {
+    display: flex;
+    gap: 26px;
+    transition: transform 0.6s cubic-bezier(.22,.9,.28,1);
+    padding-bottom: 10px;
+    will-change: transform;
+}
+
+/* Card with gradient glass + subtle border */
+.card {
+    min-width: 260px;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(180deg,
+        rgba(255,255,255,0.14),
+        rgba(255,255,255,0.06)
+    );
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    transition: transform .36s ease, box-shadow .36s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(2,6,23,0.55);
+}
+
+/* image circle with soft glow that matches gradient */
+.card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    border: 4px solid rgba(255,255,255,0.32);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.45), 0 0 20px rgba(255,255,255,0.06) inset;
+}
+
+/* text */
+.card h3 { margin: 8px 0 6px; font-size: 18px; }
+.card p { margin: 0; opacity: 0.95; }
+
+/* arrows */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: rgba(255,255,255,0.85);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    transition: transform .18s ease, background .18s;
+}
+
+.arrow:hover { transform: translateY(-50%) scale(1.06); background: rgba(255,255,255,0.96); }
+
+.arrow-left { left: 10px; }
+.arrow-right { right: 10px; }
+
+/* responsive tweaks */
+@media (max-width: 780px) {
+    .card { min-width: 220px; padding: 16px; }
+    .card img { width: 120px; height: 120px; }
+    .container { padding: 8px; margin: 20px auto; }
+}
